@@ -1,7 +1,19 @@
 ## Table of Contents
 
-- [Library Settings](#Library-Settings)
-  - [Clock, Pin, and Timer Configuration]
+- [Library Settings](#library-settings)
+  - [Clock, Pin, and Timer Configuration](#clock-pin-and-timer-configuration)
+    - [`F_CPU`](#f_cpu)
+    - [`BT_RX_*`](#bt_rx_)
+    - [`BT_TX_*`](#bt_tx_)
+    - [`BT_STATE_*`](#bt_state_)
+    - [`BT_TIMER_*`](#bt_timer_)
+  - [Functionality Configuration](#functionality-configuration)
+    - [`BT_BAUD_RATE`](#bt_baud_rate)
+    - [`BT_ENABLE_CONNECTION_HANDLER` and `BT_ENABLE_DISCONNECTION_HANDLER`](#bt_enable_connection_handler-and-bt_enable_disconnection_handler)
+    - [`BT_TIMEOUT_MS`](#bt_timeout_ms)
+    - [`BT_UART_ENDIANNESS`](#bt_uart_endianness)
+    - [`BT_ENABLE_CONFIGURATION_FUNCTIONS`](#bt_enable_configuration_functions)
+    - [`BT_ENABLE_COMPLEX_OBJECT_RX_TX_FUNCTIONS`](#bt_enable_complex_object_rx_tx_functions)
 
 ## Library Settings
 
