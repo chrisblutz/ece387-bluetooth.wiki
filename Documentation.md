@@ -82,3 +82,48 @@ This value determines if the advanced I/O functions (`readString()`, `writeInt32
 ## Configuration Functions
 
 ## UART and I/O
+
+### Reading/Writing Bytes
+
+The most basic read/write functions in the library allow individual bytes to be written to and read from the UART stream to the Bluetooth module.
+- `void bt_write(uint8_t)`
+- `uint8_t bt_read()`
+
+The write function, `bt_write()`, blocks until the transmitter is available (if it is currently transmitting data).  The read function, `bt_read()`, does not block, even if data is not available to be read (in which case it returns `0`).  To determine if data is currently available before calling `bt_read()`, use `bt_available()`.
+
+### Blocking Availability
+
+Another function, called `bt_awaitAvailable()` performs blocking availability checks.  These are useful for reading consecutive bytes in a single loop, and it is especially useful if you need to read a string of data that has no consistent terminating character.  For example, the responses that AT commands used by the library produce do not have a specific terminating character, so this blocking function is used to determine when the end of the response is reached.
+
+The `bt_awaitAvailable()` function operates by checking if data is currently available, and if it is, it exits with `1` immediately.  If no data is immediately available, it waits for a maximum number of milliseconds (configurable as `BT_TIMEOUT_MS` in `bluetooth_settings.h`) for additional data to arrive.  If no new data arrives, the function returns `0`, indicating that the end of the consecutive string of bytes.
+
+This method should be used carefully, as there is potential for multiple streams to be received back to back, and therefore this function would consider them to be one large string.  If you are responsible for the formatting on the remote end of the connection, consider adding a delimiting character to strings (such as `\n` or `\r`) and use `bt_readString()` instead.
+
+### Reading/Writing Complex Types
+
+The library also includes several functions to read and write more complex data types.  The types currently supported are:
+- `char*` (strings)
+- `int32_t` (32-bit signed integers)
+- `uint32_t` (32-bit unsigned integers)
+- `int16_t` (16-bit signed integers)
+- `uint16_t` (16-bit unsigned integers)
+
+#### Reading/Writing Strings
+
+To write a string, use `void bt_writeString(char* str)`.  The function will write all of the bytes in the string to the UART stream, not including the null-terminator.
+
+The read function, `size_t bt_readString(char delimiter, char* buffer, int bufferLength)`, requires a delimiter and a pre-allocated buffer to store the response into.  The function returns the number of characters in the received string, not including the null-terminator.  The delimiter is required to determine where the string ends.  If your strings do not have a consistent delimiter, consider using `bt_awaitAvailable()` in a loop (see [this section](#blocking-availability)).
+
+#### Reading/Writing Integers
+
+The write function for integers is the same across all widths/signed-ness:
+- `void bt_writeInt32(int32_t)`
+- `void bt_writeUInt32(uint32_t)`
+- `void bt_writeInt16(int16_t)`
+- `void bt_writeUInt16(uint16_t)`
+
+The read functions are also similarly straightforward:
+- `int32_t bt_readInt32()`
+- `uint32_t bt_readUInt32()`
+- `int16_t bt_readInt16()`
+- `uint16_t bt_readUInt16()`
