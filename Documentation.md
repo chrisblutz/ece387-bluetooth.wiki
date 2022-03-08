@@ -89,7 +89,75 @@ This value determines if the advanced I/O functions (`readString()`, `writeInt32
 
 ## Configuration Functions
 
+The configuration functions detailed here will only work when there is no remote device connected to the Bluetooth module (i.e. when `bt_connected()` returns `0`).  Attempting to call these when a device is connected will return either `0` or the empty string `""`.
+
+Additionally, each of these functions has an AT command (used to configure or query information from the Bluetooth module), so the sections will mention which AT command is used (reference the HM-11 datasheet for more information about the specific AT command).
+
+### Testing the connection
+
+The `bt_test()` function can be used to determine if the UART connection to the Bluetooth module is working.  It will return `1` if the connection is working, and `0` otherwise.  Internally, this function uses the `AT` AT command.
+
+### Retrieving the MAC Address
+
+The `size_t bt_getMacAddress(char* buffer, size_t bufferLength)` function can retrieve the MAC address used by the Bluetooth module.  It requires a pre-allocated buffer to store the address in, and it returns the size of the string stored (not including the null-terminator).
+
+Internally, this function uses the `AT+ADDR?` AT command.
+
+### Getting/Setting the Name
+
+The name of the Bluetooth module is what is displayed on remote devices trying to connect to the module.  The name cannot be larger than 12 characters.
+
+It can be set using `bt_setModuleName(char*)`, which returns `1` if successful and `0` otherwise.
+
+The `size_t bt_getModuleName(char* buffer, size_t bufferLength)` function can retrieve the name currently used by the Bluetooth module.  It requires a pre-allocated buffer to store the name in, and it returns the size of the string stored (not including the null-terminator).
+
+Internally, these functions use the `AT+NAME?` and `AT+NAME` AT commands.
+
+### Getting/Setting the PIN Code
+
+The PIN code of the Bluetooth module is required to connect to it under certain authentication schemes (see [this section](#gettingsetting-the-authentication-mode)).  The PIN must be 6 numeric digits.
+
+It can be set using `bt_setModulePIN(char*)`, which returns `1` if successful and `0` otherwise.
+
+The `size_t bt_getModulePIN(char* buffer, size_t bufferLength)` function can retrieve the PIN currently used by the Bluetooth module.  It requires a pre-allocated buffer to store the PIN in, and it returns the size of the string stored (not including the null-terminator).
+
+Internally, these functions use the `AT+PASS?` and `AT+PASS` AT commands.
+
+### Resetting the Configuration
+
+The `bt_resetFactoryDefaults()` function can be used to reset all configurations on the Bluetooth module to their factory settings.  This function returns `1` if the command completes successfully, and `0` otherwise.  Internally, this function uses the `AT+RENEW` AT command.
+
+### Restarting the Module
+
+The `bt_reset()` function can be used to restart the Bluetooth module.  This function returns `1` if the command completes successfully, and `0` otherwise.  Internally, this function uses the `AT+RESET` AT command.
+
+### Getting/Setting the Authentication Mode
+
+The authentication mode of the Bluetooth module determines how the connection between the module and a remote device operates.  There are four possible values:
+- `BT_AUTH_TYPE_NONE`: no PIN code or encryption
+- `BT_AUTH_TYPE_ENCRYPTED_LINK`: PIN code is required, and the connection uses an encrypted link
+- `BT_AUTH_TYPE_MITM_PROTECTED_LINK`: PIN code is required, and the connection uses an encrypted link with man-in-the-middle protection
+- `BT_AUTH_TYPE_SECURE_CONNECTION_LINK`: PIN code is required, and the connection uses a bonded, encrypted link with man-in-the-middle protection
+
+It can be set using `bt_setAuthenticationType(uint8_t)`, which returns `1` if successful and `0` otherwise.
+
+The `uint8_t bt_getAuthenticationType(uint8_t*)` function can retrieve the authentication mode currently used by the Bluetooth module.  It requires a pointer to an unsigned 8-bit integer to store the result in, and it returns the `1` if the command ran successfully, and `0` otherwise.
+
+Note that at least `BT_AUTH_TYPE_MITM_PROTECTED_LINK` is required for most modern Android/iOS phones to connect.
+
+Internally, these functions use the `AT+TYPE?` and `AT+TYPE` AT commands.
+
+### Other AT Commands
+
+The above functions are the only built-in configuration functions, but if there are additional AT commands that you need, you can use two generic AT functions.
+
+`uint8_t bt_sendATCommand(char* command, char* expectedResponse)` can be used to send an AT command that expects no data back (beyond an `OK` or similar response).  This function returns `1` if the command results in the expected response (e.g. `OK`), and `0` otherwise.
+
+`size_t bt_sendATQuery(char* command, char* expectedResponsePrefix, char* responseBuffer, size_t bufferLength)` can be used to send more complicated queries that expect data back.  The expected response prefix indicates what the response from the module should begin with (e.g. `OK+Get:`), and the function requires a pre-allocated buffer to store the results in.  The return value is the length of the response, not including the null-terminator.
+
 ## UART and I/O
+
+Before using any functions discussed on this page, the `bt_setup()` function must be called to initialize the UART connection to the Bluetooth module.
 
 ### Reading/Writing Bytes
 
@@ -138,7 +206,7 @@ The library also includes several functions to read and write more complex data 
 
 To write a string, use `void bt_writeString(char* str)`.  The function will write all of the bytes in the string to the UART stream, not including the null-terminator.
 
-The read function, `size_t bt_readString(char delimiter, char* buffer, int bufferLength)`, requires a delimiter and a pre-allocated buffer to store the response into.  The function returns the number of characters in the received string, not including the null-terminator.  The delimiter is required to determine where the string ends.  If your strings do not have a consistent delimiter, consider using `bt_awaitAvailable()` in a loop (see [this section](#blocking-availability)).
+The read function, `size_t bt_readString(char delimiter, char* buffer, size_t bufferLength)`, requires a delimiter and a pre-allocated buffer to store the response into.  The function returns the number of characters in the received string, not including the null-terminator.  The delimiter is required to determine where the string ends.  If your strings do not have a consistent delimiter, consider using `bt_awaitAvailable()` in a loop (see [this section](#blocking-availability)).
 
 #### Reading/Writing Integers
 
