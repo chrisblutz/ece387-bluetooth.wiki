@@ -15,6 +15,14 @@
     - [`BT_ENABLE_CONFIGURATION_FUNCTIONS`](#bt_enable_configuration_functions)
     - [`BT_ENABLE_COMPLEX_OBJECT_RX_TX_FUNCTIONS`](#bt_enable_complex_object_rx_tx_functions)
 - [Configuration Functions](#configuration-functions)
+  - [Testing the Connection](#testing-the-connection)
+  - [Retrieving the MAC Address](#retrieving-the-mac-address)
+  - [Getting/Setting the Name](#gettingsetting-the-name)
+  - [Getting/Setting the PIN Code](#gettingsetting-the-pin-code)
+  - [Resetting the Configuration](#resetting-the-configuration)
+  - [Restarting the Module](#restarting-the-module)
+  - [Getting/Setting the Authentication Mode](#gettingsetting-the-authentication-mode)
+  - [Other AT Commands](#other-at-commands)
 - [UART and I/O](#uart-and-io)
   - [Reading/Writing Bytes](#readingwriting-bytes)
   - [Checking Connectivity](#checking-connectivity)
@@ -93,7 +101,7 @@ The configuration functions detailed here will only work when there is no remote
 
 Additionally, each of these functions has an AT command (used to configure or query information from the Bluetooth module), so the sections will mention which AT command is used (reference the HM-11 datasheet for more information about the specific AT command).
 
-### Testing the connection
+### Testing the Connection
 
 The `bt_test()` function can be used to determine if the UART connection to the Bluetooth module is working.  It will return `1` if the connection is working, and `0` otherwise.  Internally, this function uses the `AT` AT command.
 
