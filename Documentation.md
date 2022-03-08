@@ -123,7 +123,7 @@ Another function, called `bt_awaitAvailable()` performs blocking availability ch
 
 The `bt_awaitAvailable()` function operates by checking if data is currently available, and if it is, it exits with `1` immediately.  If no data is immediately available, it waits for a maximum number of milliseconds (configurable as `BT_TIMEOUT_MS` in `bluetooth_settings.h`) for additional data to arrive.  If no new data arrives, the function returns `0`, indicating that the end of the consecutive string of bytes.
 
-This method should be used carefully, as there is potential for multiple streams to be received back to back, and therefore this function would consider them to be one large string.  If you are responsible for the formatting on the remote end of the connection, consider adding a delimiting character to strings (such as `\n` or `\r`) and use `bt_readString()` instead (see [this section](#readingwriting-strings)).
+This method should be used carefully, as there is potential for multiple streams to be received back to back, and therefore this function would consider them to be one large string.  If you have control over the formatting on the remote end of the connection, consider adding a delimiting character to strings (such as `\n` or `\r`) and use `bt_readString()` instead (see [this section](#readingwriting-strings)).
 
 ### Reading/Writing Complex Types
 
