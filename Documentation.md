@@ -17,6 +17,7 @@
 - [Configuration Functions](#configuration-functions)
 - [UART and I/O](#uart-and-io)
   - [Reading/Writing Bytes](#readingwriting-bytes)
+  - [Checking Connectivity](#checking-connectivity)
   - [Blocking Availability](#blocking-availability)
   - [Reading/Writing Complex Types](#readingwriting-complex-types)
     - [Reading/Writing Strings](#readingwriting-strings)
