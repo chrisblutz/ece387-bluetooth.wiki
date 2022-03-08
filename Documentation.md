@@ -98,6 +98,18 @@ The most basic read/write functions in the library allow individual bytes to be 
 
 The write function, `bt_write()`, blocks until the transmitter is available (if it is currently transmitting data).  The read function, `bt_read()`, does not block, even if data is not available to be read (in which case it returns `0`).  To determine if data is currently available before calling `bt_read()`, use `bt_available()`.
 
+### Checking Connectivity
+
+The `bt_connected()` function will return `1` if a remote device is currently connected, and `0` otherwise.  This return value is determined based on the `STATE` output of the Bluetooth module, and due to how that signal operates, the return value of this function may take anywhere from 500 to 1000 milliseconds to update after the actual connection or disconnection occurs.
+
+Connectivity handlers are also available, as long as `BT_ENABLE_CONNECTION_HANDLER` or `BT_ENABLE_DISCONNECTION_HANDLER` are enabled in the `bluetooth_settings.h`.  These handlers are implemented as follows:
+
+```c
+BT_ON_CONNECTION {
+    /* code goes here */
+}
+```
+
 ### Blocking Availability
 
 Another function, called `bt_awaitAvailable()` performs blocking availability checks.  These are useful for reading consecutive bytes in a single loop, and it is especially useful if you need to read a string of data that has no consistent terminating character.  For example, the responses that AT commands used by the library produce do not have a specific terminating character, so this blocking function is used to determine when the end of the response is reached.
