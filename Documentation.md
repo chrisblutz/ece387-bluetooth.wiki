@@ -108,7 +108,13 @@ Connectivity handlers are also available, as long as `BT_ENABLE_CONNECTION_HANDL
 BT_ON_CONNECTION {
     /* code goes here */
 }
+
+BT_ON_DISCONNECTION {
+    /* code goes here */
+}
 ```
+
+Keep in mind that these handlers are run during the UART interrupt service routine when a connectivity change is received, so the handlers should be designed accordingly (no slow code, mark accessed variables as `volatile`, etc.).
 
 ### Blocking Availability
 
