@@ -8,4 +8,4 @@ To see the full documentation for the library, visit the [Documentation](./Docum
 
 To see tutorials on how to use the library in code, visit the [Tutorials](./Tutorials) page.
 
-Since this library was produced as part of a midterm assignment for ECE 387 (Embedded Systems) at Miami University, the midterm project report and demonstration can be found on the [Project Report](./Project-Report) page.
+Since this library was produced as part of a midterm project for ECE 387 (Embedded Systems) at Miami University, the midterm project report and demonstration can be found on the [Project Report](./Project-Report) page.
