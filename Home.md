@@ -1,4 +1,4 @@
-This library allows AVR-compatible C code to interface with the HM-11 Bluetooth 4.0 BLE chip via UART.  It provides:
+This library allows AVR-compatible C code to interface with the [HM-11 Bluetooth 4.0 BLE chip](https://www.amazon.com/gp/product/B07CHNJ1QN) via UART.  It provides:
 - A software UART implementation to provide serial communication to/from the HM-11 module
 - Functions to determine data availability and device connection status
 - Functions for HM-11 module configuration (such as setting module name, PIN code, etc.)
