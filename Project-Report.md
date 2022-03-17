@@ -19,7 +19,7 @@ My library consists of three main components:
 
 ### Configuration Functions
 
-The specialized configuration functions implement several of the most useful HM-11's `AT` commands as functions.  There are two functions used internally by the other configuration functions (`bt_sendATCommand()` and `bt_sendATQuery()`) that can also be used to send any other AT command found in the HM-11 datasheet if necessary.  All configuration functions provide feedback on success or failure via their return values, they handle both failures on the library side and failures where the Bluetooth module does not respond appropriately to the command (most commands expect a response beginning with `OK`).
+The specialized configuration functions implement several of the most useful HM-11's `AT` commands as functions.  There are two functions used internally by the other configuration functions (`bt_sendATCommand()` and `bt_sendATQuery()`) that can also be used to send any other AT command found in the HM-11 datasheet if necessary.  All configuration functions provide feedback on success or failure via their return values, and they handle both failures on the library side and failures where the Bluetooth module does not respond appropriately to the command (most commands expect a response beginning with `OK`).
 
 ### Data I/O
 
