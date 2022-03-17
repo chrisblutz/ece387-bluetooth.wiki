@@ -1,8 +1,39 @@
 ## Configuring the Module
 
+The following code snippet gives an example of how this library can be used to configure the Bluetooth module for operation.  For full descriptions of the available functions, see the [documentation](./Documentation).  Note that most configuration functions only need to be run once when the module is first set up.  In future programs, only the `bt_setup()` call is needed.
 
+```c
+#include <avr/io.h>
+
+#include <stdint.h>
+
+#include "bluetooth.h"
+
+int main() {
+    // Set up Bluetooth
+    bt_setup();
+
+    // Set the module name (this shows when pairing)
+    // All names must be at most 12 characters long
+    uint8_t result = bt_setModuleName("MyDevice");
+    // Set the module PIN code (used to pair with the device)
+    // The pin must be 6 numeric digits
+    result &= bt_setModulePIN("123456");
+    // Set the authentication mode for the module (man-in-the-middle protection is required for modern devices to connect)
+    result &= bt_setAuthenticationType(BT_AUTH_TYPE_MITM_PROTECTED_LINK);
+
+    // Make sure the operations completed successfully
+    if (!result) {
+        // Report the error (e.g. UART serial message, LED signal, LCD display, etc.)
+    }
+
+    return 0;
+}
+```
 
 ## Communicating with a Remote Device
+
+The following sections give a few examples of how this library can be used to perform different tasks related to reading data from a remote device and writing new data to a remote device.  For full descriptions of the available functions, see the [documentation](./Documentation).
 
 ### Turning an LED On and Off
 
