@@ -23,7 +23,7 @@ The specialized configuration functions implement several of the most useful HM-
 
 ### Data I/O
 
-The data I/O functions allow sending basic bytes back and forth, but they also allow sending more complex data types such as strings and multi-byte integers (specifically 16- and 32-bits).  On top of these read/write functions, several functions are provided to query the connection status and the availability of data in the UART input buffer.
+The data I/O functions allow sending basic bytes back and forth, but they also allow sending more complex data types such as strings and multi-byte integers (specifically 16- and 32-bits).  On top of these read/write functions, several functions are provided to query the connection status of the Bluetooth module and the availability of data in the UART input buffer.
 
 ### Interrupt Service Routine
 
