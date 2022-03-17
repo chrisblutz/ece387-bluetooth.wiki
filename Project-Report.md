@@ -37,7 +37,7 @@ Finally, two timing utilities were added.  The first provides a millisecond coun
 
 The second allows the library to detect consecutive bytes on the UART stream.  This is necessary because the responses from the Bluetooth module do not have a terminating character (like `\r` or `\n`), and they can have variable length.  The only way to determine when a "packet" has ended is to wait until no more bytes are received for a set amount of time.  The ISR contains code to perform these checks to allow the library to determine when this time limit has been exceeded.  This is used for both the configuration functions and for the `bt_readString` function, preventing these functions from blocking if a timeout occurs and no other delimiting or terminating character has been found.
 
-#### Other Minor Features
+### Other Minor Features
 
 In addition to the major components above, the following minor features have been included:
 - Fully configurable pins, baud rate, and timer configuration (though timer interrupt values are determined internally based on baud rate and CPU frequency)
