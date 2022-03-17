@@ -17,15 +17,15 @@ My library consists of three main components:
 - The data I/O functions (for bytes, strings, and 16- and 32-bit integers)
 - The interrupt service routine for managing UART I/O and timings
 
-#### Configuration Functions
+### Configuration Functions
 
 The specialized configuration functions implement several of the most useful HM-11's `AT` commands as functions.  There are two functions used internally by the other configuration functions (`bt_sendATCommand()` and `bt_sendATQuery()`) that can also be used to send any other AT command found in the HM-11 datasheet if necessary.  All configuration functions provide feedback on success or failure via their return values, they handle both failures on the library side and failures where the Bluetooth module does not respond appropriately to the command (most commands expect a response beginning with `OK`).
 
-#### Data I/O
+### Data I/O
 
 The data I/O functions allow sending basic bytes back and forth, but they also allow sending more complex data types such as strings and multi-byte integers (specifically 16- and 32-bits).  On top of these read/write functions, several functions are provided to query the connection status and the availability of data in the UART input buffer.
 
-#### Interrupt Service Routine
+### Interrupt Service Routine
 
 The third component of the library is the interrupt service routine, which contains the UART read/write logic as well as other status-checking functionality and timing utilities.  [This GitHub repository](https://github.com/blalor/avr-softuart) was used as the starting point for the ISR code and UART implementation, but I modified it to add functionality and to make the variable, constant, and function names more intelligible.
 
