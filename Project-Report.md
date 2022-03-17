@@ -2,6 +2,17 @@ This repository contains my work for the midterm project for ECE 387 (Embedded S
 
 For this project, I interfaced an HM-11 Bluetooth 4.0 LE chip with an Arduino Uno Rev3 and wrote a C library to make this interfacing easier.  I also created a demonstration system that uses commands sent via Bluetooth from my phone to control LEDs and an LCD display.
 
+## Table of Contents
+
+- [The Chip](#the-chip)
+- [The Library](#the-library)
+  - [Configuration Functions](#configuration-functions)
+  - [Data I/O](#data-io)
+  - [Interrupt Service Routine](#interrupt-service-routine)
+  - [Other Minor Features](#other-minor-features)
+- [The Demonstration](#the-demonstration)
+- [Other Resources](#other-resources)
+
 ## The Chip
 
 The specific chip that I worked with was the [DSD Tech HM-11 module](https://www.amazon.com/gp/product/B07CHNJ1QN), and I was able to buy it off of Amazon for around $10.  The datasheet for my specific chip can be found [here](https://drive.google.com/file/d/1XJQznN6fPFQqAoTVqZh06vhbJ7eF0VFu/view).  The HM-11 shares a datasheet with the HM-10, so some AT codes and functionality listed are not available on the HM-11 (these differences are noted in the datasheet, so any command not explicitly listed as unavailable on the HM-11 should work).
