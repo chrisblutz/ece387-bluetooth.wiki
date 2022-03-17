@@ -74,7 +74,7 @@ This [video](https://youtu.be/uwxRCfD2tco) illustrates the operation of the demo
 
 ## Other Resources
 
-The full documentation for the library can be found [here](./Documentation), with specific function information in the function documentation within the [header file](../../blob/master/lib/bluetooth.h) itself.
+The full documentation for the library can be found [here](./Documentation), with specific function information in the function documentation within the [header file](../blob/master/lib/bluetooth.h) itself.
 
 Additionally, example code for various use cases can be found [here](./Tutorials).
 
