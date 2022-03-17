@@ -6,6 +6,6 @@ This library allows AVR-compatible C code to interface with the [HM-11 Bluetooth
 
 To see the full documentation for the library, visit the [Documentation](./Documentation) page.
 
-To see tutorials on how to use the library in code, visit the [Tutorials](./Tutorials) page.
+To see examples on how to use the library to perform different I/O and configuration actions in code, visit the [Tutorials](./Tutorials) page.
 
 Since this library was produced as part of a midterm project for ECE 387 (Embedded Systems) at Miami University, the midterm project report and demonstration can be found on the [Project Report](./Project-Report) page.
