@@ -27,7 +27,7 @@ The data I/O functions allow sending basic bytes back and forth, but they also a
 
 ### Interrupt Service Routine
 
-The third component of the library is the interrupt service routine, which contains the UART read/write logic as well as other status-checking functionality and timing utilities.  [This GitHub repository](https://github.com/blalor/avr-softuart) was used as the starting point for the ISR code and UART implementation, but I modified it to add functionality and to make the variable, constant, and function names more intelligible.
+The third component of the library is the interrupt service routine, which contains the UART read/write logic as well as other status-checking functionality and timing utilities.  This [GitHub repository](https://github.com/blalor/avr-softuart) was used as the starting point for the ISR code and UART implementation, but I modified it to add functionality and to make the variable, constant, and function names more intelligible.
 
 One piece of major added functionality is the state-checking logic that allows users to determine if a remote device is connected to the Bluetooth module.  I used the Bluetooth module's `STATE` pin to do this, as it toggles between high and low every half-second when disconnected, and remains continuously high if connected (the module sends `OK+CONN` and `OK+LOST` on connection/disconnection, but this is not re-sent when the Arduino is reset without resetting the connection, so the `STATE` pin is the only reliable way to determine connectivity).  The library queries the `STATE` pin every quarter-second to verify that the pin has not been low in the past second, in which case there is a device connected.
 
