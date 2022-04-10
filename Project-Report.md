@@ -55,10 +55,6 @@ The system implements 4 different commands to control the LEDs, and any string n
 - `green on` - turns the green LED on
 - `green off` - turns the greed LED off
 
-This diagram shows how I wired the Arduino to the LEDs, the LCD, and the Bluetooth module (via a level shifter).
-
-**TODO: Circuit Diagram**
-
 This [video](https://youtu.be/uwxRCfD2tco) illustrates the operation of the demo system.  Since I was unable to record my phone sending the commands, the command strings being sent are included at the top of the video.
 
 ## Other Resources
